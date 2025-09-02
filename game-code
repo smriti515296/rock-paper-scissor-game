@@ -1,0 +1,59 @@
+import random
+
+choices = ['rock', 'paper', 'scissors']
+emojis = {'rock': '🪨', 'paper': '📄', 'scissors': '✂️'}
+
+def get_ai_choice(player, difficulty):
+    if difficulty == 'easy':
+        return random.choice(choices)
+    elif difficulty == 'medium':
+        return random.choice([random.choice(choices), lose_to(player)])
+    else:  # hard
+        return beat(player)
+
+def beat(choice):
+    return {'rock': 'paper', 'paper': 'scissors', 'scissors': 'rock'}[choice]
+
+def lose_to(choice):
+    return {'rock': 'scissors', 'paper': 'rock', 'scissors': 'paper'}[choice]
+
+def winner(player, ai):
+    if player == ai: return 'draw'
+    if (player == 'rock' and ai == 'scissors') or \
+       (player == 'paper' and ai == 'rock') or \
+       (player == 'scissors' and ai == 'paper'):
+        return 'player'
+    return 'ai'
+
+def play():
+    print("🎮 Welcome to Rock Paper Scissors!")
+    print("Choose difficulty: easy / medium / hard")
+    difficulty = input("Difficulty: ").lower()
+
+    player_score = 0
+    ai_score = 0
+
+    while True:
+        print(f"\nScore: You {player_score} - AI {ai_score}")
+        player = input("Your move (rock/paper/scissors or q to quit): ").lower()
+        if player == 'q':
+            print("👋 Thanks for playing!")
+            break
+        if player not in choices:
+            print("❌ Invalid choice.")
+            continue
+
+        ai = get_ai_choice(player, difficulty)
+        print(f"You: {emojis[player]} vs AI: {emojis[ai]}")
+
+        result = winner(player, ai)
+        if result == 'player':
+            print("✅ You win!")
+            player_score += 1
+        elif result == 'ai':
+            print("💥 AI wins!")
+            ai_score += 1
+        else:
+            print("🤝 It's a draw!")
+
+play()
