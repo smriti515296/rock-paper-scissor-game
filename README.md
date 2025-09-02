@@ -8,7 +8,3 @@ This version includes:
 - 🧮 Score tracking
 - ✅ Clean and beginner-friendly code
 
----
-
-## 🎥 Demo
-
